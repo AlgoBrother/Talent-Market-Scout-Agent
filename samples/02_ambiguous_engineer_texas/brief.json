@@ -1,0 +1,102 @@
+{
+  "role": "Engineer",
+  "location": "Texas",
+  "summary": "Demand for Engineer roles in Texas shows a moderate level of activity with 11 total deduplicated postings and a median annual salary of 167500.0 USD. All analyzed postings fully disclose compensation figures, giving a clear window into employer pay expectations.",
+  "hiring_outlook": "Competitive",
+  "hiring_outlook_reason": "While compensation is fully disclosed, a modest pool of 11 active postings means employers compete for a targeted candidate base.",
+  "demand_metrics": {
+    "total_deduplicated_postings": 11,
+    "posted_last_7_days": 1,
+    "posted_last_30_days": 4,
+    "top_employers": [
+      "Self Financial",
+      "Coinbase",
+      "Charles Schwab",
+      "RealWork Jobs",
+      "RealWork Labs, Inc.",
+      "Procore Technologies"
+    ]
+  },
+  "compensation": {
+    "currency": "USD",
+    "period": "annual",
+    "disclosed_count": 11,
+    "total_postings": 11,
+    "disclosure_rate_pct": 100.0,
+    "min_salary": 98066.08,
+    "p25_salary": 140731.05,
+    "median_salary": 167500.0,
+    "p75_salary": 189702.99,
+    "max_salary": 240368.81,
+    "note": "Computed from 11 postings disclosing annual pay (100.0% of sample)."
+  },
+  "top_skills": [
+    {
+      "skill": "Java",
+      "posting_count": 1,
+      "share_pct": 9.1
+    },
+    {
+      "skill": "Go",
+      "posting_count": 1,
+      "share_pct": 9.1
+    },
+    {
+      "skill": "PostgreSQL",
+      "posting_count": 1,
+      "share_pct": 9.1
+    },
+    {
+      "skill": "R",
+      "posting_count": 1,
+      "share_pct": 9.1
+    }
+  ],
+  "insights": [
+    {
+      "claim": "Compensation transparency is exceptionally high in this market sample.",
+      "confidence": "Medium",
+      "supporting_postings_count": 11,
+      "evidence_note": "11 of 11 postings disclosed pay."
+    },
+    {
+      "claim": "Hiring velocity is measured, with only 1 posting added in the last 7 days.",
+      "confidence": "Medium",
+      "supporting_postings_count": 1,
+      "evidence_note": "1 of 11 postings posted in the last 7 days."
+    },
+    {
+      "claim": "Top employers such as Self Financial and Coinbase account for multiple openings.",
+      "confidence": "Medium",
+      "supporting_postings_count": 4,
+      "evidence_note": "4 of 11 postings represented by top two employers."
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Senior Backend Software Engineer",
+    "recommended_salary_band": "140731.05 - 189702.99 USD",
+    "top_skills_to_lead_with": [
+      "Java",
+      "Go",
+      "PostgreSQL"
+    ],
+    "sourcing_advice": "Highlight hybrid flexibility in Austin and competitive pay structures to attract top-tier engineering talent."
+  },
+  "run_notes": {
+    "clarifying_questions_asked": [
+      "What specific engineering discipline or function are you hiring for (e.g., Software, Mechanical, Civil)?",
+      "Which specific metro area in Texas or remote option are you targeting?"
+    ],
+    "user_answers": [
+      "Senior Backend Software Engineer (Python / Cloud)",
+      "Austin, Texas (open to hybrid)"
+    ],
+    "total_raw_fetched": 21,
+    "total_deduplicated_analyzed": 11,
+    "search_retries_used": 2,
+    "assumptions_and_caveats": [
+      "Initial search returned fewer than minimum postings; broadened search 2 time(s): Retry 1: Expanded recency to 60 days and added broader keyword 'Engineer'.; Retry 2: Expanded recency to 90 days and widened location to 'Texas'.",
+      "Sample size was relatively small at 11 deduplicated postings."
+    ]
+  }
+}

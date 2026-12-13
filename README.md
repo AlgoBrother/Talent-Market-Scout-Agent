@@ -1,0 +1,210 @@
+# Talent Market Scout Agent
+
+An agentic talent intelligence system that transforms natural-language hiring requests into structured, evidence-backed talent market briefs.
+
+Built with **LangGraph, LangChain, FastAPI, and Pydantic v2**, the system combines autonomous tool calling, human-in-the-loop clarification, persistent workflow execution, and deterministic market analytics to generate actionable recruitment intelligence.
+
+## Overview
+
+Hiring requests often contain ambiguous job titles, incomplete geographic constraints, and unclear experience requirements. Traditional job searches require recruiters to manually resolve these ambiguities, collect market data, and consolidate findings.
+
+Talent Market Scout automates this workflow through a stateful AI agent that:
+
+- Interprets and validates natural-language hiring requirements.
+- Requests human clarification when critical information is missing.
+- Constructs targeted market research strategies.
+- Retrieves real-world job postings through the Adzuna API.
+- Dynamically broadens searches when insufficient evidence is available.
+- Computes salary distributions and skill-demand statistics.
+- Generates structured JSON and client-ready Markdown reports.
+
+## Technology Stack
+
+| Technology | Responsibility |
+|---|---|
+| Python | Core application and analytics |
+| LangGraph | Stateful agent orchestration |
+| LangChain | LLM integration and tool calling |
+| FastAPI | REST API and workflow interface |
+| Pydantic v2 | Structured outputs and schema validation |
+| SQLite | Persistent workflow checkpoints |
+| Adzuna API | External labour market data |
+
+## System Architecture
+
+```text
+                  ┌──────────────────────┐
+                  │   Web UI / FastAPI   │
+                  └──────────┬───────────┘
+                             │
+                             ▼
+              ┌────────────────────────────┐
+              │    LangGraph StateGraph    │
+              │                            │◄──────► SQLite
+              │    Workflow Orchestrator   │         Checkpointer
+              └──────────────┬─────────────┘
+                             │
+                             ▼
+                    ┌─────────────────┐
+                    │     Intake      │
+                    └────────┬────────┘
+                             │
+                     Ambiguity detected?
+                       /            \
+                     Yes             No
+                      │               │
+                      ▼               │
+              ┌───────────────┐       │
+              │ Human Review  │       │
+              │   Interrupt   │       │
+              └───────┬───────┘       │
+                      │ Resume        │
+                      └───────┬───────┘
+                              ▼
+                    ┌─────────────────┐
+                    │   Plan Search   │
+                    └────────┬────────┘
+                             ▼
+                    ┌─────────────────┐
+                    │   Agent Fetch   │◄────► Adzuna API
+                    └────────┬────────┘
+                             ▼
+                    ┌─────────────────┐
+                    │ Collect Results │
+                    └────────┬────────┘
+                             │
+                     Sufficient data?
+                       /            \
+                     No             Yes
+                      │               │
+                      ▼               │
+              ┌───────────────┐       │
+              │ Broaden Search│       │
+              │ Max 2 retries │       │
+              └───────┬───────┘       │
+                      │               │
+                 Agent Fetch          │
+                                      ▼
+                            ┌─────────────────┐
+                            │ Analyze Market  │
+                            └────────┬────────┘
+                                     ▼
+                            ┌─────────────────┐
+                            │   Write Brief   │
+                            └────────┬────────┘
+                                     ▼
+                              JSON + Markdown
+```
+
+## Agent Workflow
+
+| Node | Responsibility |
+|---|---|
+| `intake` | Extracts hiring requirements and detects ambiguities through structured model outputs. |
+| `clarify` | Suspends execution using LangGraph interrupts and resumes after receiving human input. |
+| `plan_search` | Generates job title variants, normalizes country codes, and establishes search recency constraints. |
+| `agent_fetch` | Executes model-driven tool calls against the Adzuna API. |
+| `collect_results` | Sanitizes retrieved records and deduplicates postings by `job_id` using state reducers. |
+| `broaden_search` | Expands search parameters when evidence is insufficient, with a maximum of two retries. |
+| `analyze_market` | Performs deterministic salary and skill analytics, with batched processing for datasets exceeding 200 postings. |
+| `write_brief` | Produces a validated `MarketBrief` object and renders a client-ready Markdown report. |
+
+## Engineering Highlights
+
+### Human-in-the-Loop Execution
+
+Rather than silently making assumptions about incomplete hiring requirements, the agent can suspend execution and request clarification.
+
+LangGraph's `interrupt()` and `Command(resume=...)` mechanisms allow the workflow to continue from its persisted state after human input is received.
+
+### Persistent Agent State
+
+The system uses `AsyncSqliteSaver` to checkpoint workflow execution. Each research run is associated with a unique thread identifier, enabling interrupted workflows to resume without restarting the entire research pipeline.
+
+### Controlled Agentic Search
+
+The agent dynamically selects search parameters and invokes external tools based on the hiring requirements.
+
+Conditional graph transitions allow the system to broaden its search when the initial dataset is insufficient. A bounded retry policy prevents uncontrolled search loops.
+
+### Deterministic Market Analytics
+
+Numerical calculations are separated from generative reasoning.
+
+Salary statistics and skill-frequency calculations are performed programmatically rather than relying on an LLM to estimate numerical results.
+
+This separation improves reproducibility and reduces numerical hallucinations.
+
+### Structured Data Integrity
+
+Pydantic v2 provides schema validation across structured model outputs and final report generation.
+
+Retrieved postings are sanitized and deduplicated before analysis, reducing the risk of duplicate records distorting market statistics.
+
+### Scalable Analysis Pipeline
+
+Large collections of job postings are processed in batches when the dataset exceeds 200 records, helping manage model context consumption during market analysis.
+
+## REST API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/runs` | Initiate a talent market research workflow. |
+| `POST` | `/runs/{thread_id}/resume` | Resume an interrupted workflow with clarification. |
+| `GET` | `/runs/{thread_id}` | Retrieve workflow state and available results. |
+
+## Example Use Case
+
+**Hiring request**
+
+> We are looking to hire a senior backend engineer with Python, FastAPI, and PostgreSQL experience in the United Kingdom.
+
+The agent processes the request by:
+
+1. Extracting the role, seniority, location, and technical requirements.
+2. Requesting clarification if essential information is missing.
+3. Generating relevant job title and search variants.
+4. Retrieving comparable job postings.
+5. Sanitizing and deduplicating market data.
+6. Calculating salary and skill-demand statistics.
+7. Generating a structured talent market brief.
+
+## Output Formats
+
+### Structured JSON
+
+A schema-validated `MarketBrief` object suitable for downstream applications, programmatic consumption, and recruitment platform integrations.
+
+### Markdown Report
+
+A human-readable market intelligence brief suitable for recruiters, hiring managers, and talent acquisition teams.
+
+## Design Principles
+
+- **Evidence over assumptions:** Ground market analysis in retrieved job postings.
+- **Determinism over estimation:** Compute numerical statistics programmatically.
+- **Human oversight over blind autonomy:** Request clarification when necessary.
+- **Bounded execution:** Prevent uncontrolled agent loops through explicit retry limits.
+- **Stateful orchestration:** Preserve execution state across interruptions.
+- **Separation of concerns:** Decouple retrieval, analytics, orchestration, and report generation.
+
+## Limitations
+
+- Market coverage depends on the availability and completeness of Adzuna data.
+- Salary analysis is constrained by postings that disclose usable compensation information.
+- Job posting frequency represents advertised demand rather than the entire labour market.
+- SQLite persistence is suitable for local development and smaller deployments; distributed production workloads may require a different persistence backend.
+- Generated interpretations remain dependent on the quality of retrieved evidence and model reasoning.
+
+## Future Improvements
+
+- Multi-source labour market data aggregation.
+- Geographic and currency-normalized salary benchmarking.
+- Historical hiring demand and skill trend analysis.
+- Agent execution tracing and observability.
+- Distributed checkpoint persistence.
+- Automated evaluation of report accuracy and evidence grounding.
+
+---
+
+**Talent Market Scout Agent — turning hiring requirements into structured, evidence-backed market intelligence.**

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Talent Market Scout Agent</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="card">
+      <h1>Talent Market Scout Agent</h1>
+      <p style="color: var(--muted); margin-top: 0">
+        Enter a role and location (e.g., <em>"Data Analyst, Bangalore"</em> or
+        ambiguous <em>"Engineer, Texas"</em>).
+      </p>
+      <label for="requestInput">Hiring Request</label>
+      <input
+        id="requestInput"
+        type="text"
+        placeholder="Senior Backend Engineer, Bangalore"
+      />
+      <button id="startBtn" onclick="startScout()">Run Market Scout</button>
+      <div id="statusBar" class="status-bar"></div>
+    </div>
+
+    <!-- Human-in-the-loop Clarification Card -->
+    <div id="clarifyCard" class="card hidden">
+      <span class="badge">Human-in-the-Loop Pause</span>
+      <h2 style="margin-top: 0.5rem">Clarification Needed</h2>
+      <div id="questionsContainer"></div>
+      <button id="resumeBtn" onclick="submitClarification()">
+        Resume Scout Run
+      </button>
+    </div>
+
+    <!-- Final Market Brief Card -->
+    <div id="resultCard" class="card hidden">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        "
+      >
+        <h2 id="briefTitle" style="margin: 0">Market Brief</h2>
+        <div>
+          <button class="secondary" onclick="downloadFile('markdown')">
+            Download .md
+          </button>
+          <button class="secondary" onclick="downloadFile('json')">
+            Download .json
+          </button>
+        </div>
+      </div>
+      <p id="outlookBadge" style="margin-top: 0.75rem"></p>
+      <p id="summaryText"></p>
+
+      <h3>Compensation &amp; Volume</h3>
+      <div id="metricsBox"></div>
+
+      <h3>Key Insights</h3>
+      <div id="insightsBox"></div>
+
+      <h3>Top Requested Skills</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Skill</th>
+            <th>Postings</th>
+            <th>Share</th>
+          </tr>
+        </thead>
+        <tbody id="skillsBody"></tbody>
+      </table>
+
+      <h3>Hiring Recommendations</h3>
+      <div id="recBox"></div>
+
+      <h3>Run Notes</h3>
+      <ul id="notesList"></ul>
+    </div>
+    <script src="/static/script.js"></script>
+  </body>
+</html>

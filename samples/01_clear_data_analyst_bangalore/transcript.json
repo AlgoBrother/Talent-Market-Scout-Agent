@@ -1,0 +1,9 @@
+{
+  "scenario": "clear_request",
+  "input_request": "Data Analyst, Bangalore",
+  "interrupted": false,
+  "questions_asked": [],
+  "user_answers": [],
+  "deduplicated_postings_analyzed": 50,
+  "retries_used": 0
+}

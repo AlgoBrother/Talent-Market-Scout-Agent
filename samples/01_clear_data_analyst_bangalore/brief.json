@@ -1,0 +1,105 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "The Bangalore Data Analyst market shows steady hiring activity with 50 total deduplicated postings, including 19 added in the last 7 days. Compensation data is sparse with a 10% disclosure rate, reflecting a median annual salary of 1,450,000 INR.",
+  "hiring_outlook": "Competitive",
+  "hiring_outlook_reason": "Active hiring across multiple employers with moderate posting volume creates a balanced yet competitive landscape.",
+  "demand_metrics": {
+    "total_deduplicated_postings": 50,
+    "posted_last_7_days": 19,
+    "posted_last_30_days": 50,
+    "top_employers": [
+      "Eurofins GSC IT DC",
+      "Smiths Detection",
+      "Target",
+      "Cisco",
+      "Euromonitor"
+    ]
+  },
+  "compensation": {
+    "currency": "INR",
+    "period": "annual",
+    "disclosed_count": 5,
+    "total_postings": 50,
+    "disclosure_rate_pct": 10.0,
+    "min_salary": 600000.0,
+    "p25_salary": 1100000.0,
+    "median_salary": 1450000.0,
+    "p75_salary": 1600000.0,
+    "max_salary": 1950000.0,
+    "note": "Computed from 5 postings disclosing annual pay (10.0% of sample)."
+  },
+  "top_skills": [
+    {
+      "skill": "SQL",
+      "posting_count": 4,
+      "share_pct": 8.0
+    },
+    {
+      "skill": "Power BI",
+      "posting_count": 2,
+      "share_pct": 4.0
+    },
+    {
+      "skill": "Python",
+      "posting_count": 2,
+      "share_pct": 4.0
+    },
+    {
+      "skill": "Apache Spark",
+      "posting_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "R",
+      "posting_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "Azure",
+      "posting_count": 1,
+      "share_pct": 2.0
+    }
+  ],
+  "insights": [
+    {
+      "claim": "SQL is the most frequently requested technical skill for Data Analysts in Bangalore.",
+      "confidence": "High",
+      "supporting_postings_count": 4,
+      "evidence_note": "4 of 50 postings explicitly require SQL."
+    },
+    {
+      "claim": "Salary disclosure is exceptionally low, with only a fraction of employers publishing pay ranges.",
+      "confidence": "Medium",
+      "supporting_postings_count": 5,
+      "evidence_note": "5 of 50 postings disclosed annual pay (10.0% disclosure rate)."
+    },
+    {
+      "claim": "Hiring momentum is strong in the short term, with nearly 40% of postings published in the last week.",
+      "confidence": "High",
+      "supporting_postings_count": 19,
+      "evidence_note": "19 of 50 postings were posted in the last 7 days."
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Data Analyst",
+    "recommended_salary_band": "1,100,000 - 1,600,000 INR",
+    "top_skills_to_lead_with": [
+      "SQL",
+      "Power BI",
+      "Python"
+    ],
+    "sourcing_advice": "Highlight core data manipulation and visualization requirements clearly in job descriptions to attract qualified talent amidst low salary disclosure trends."
+  },
+  "run_notes": {
+    "clarifying_questions_asked": [],
+    "user_answers": [],
+    "total_raw_fetched": 50,
+    "total_deduplicated_analyzed": 50,
+    "search_retries_used": 0,
+    "assumptions_and_caveats": [
+      "Low salary disclosure rate of 10% requires caution when benchmarking pay.",
+      "Sample size is limited to 50 deduplicated postings."
+    ]
+  }
+}

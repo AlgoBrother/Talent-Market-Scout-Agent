@@ -1,0 +1,15 @@
+{
+  "scenario": "ambiguous_request_with_hitl",
+  "input_request": "Engineer, Texas",
+  "interrupted": true,
+  "questions_asked": [
+    "What specific engineering discipline or function are you hiring for (e.g., Software, Mechanical, Civil)?",
+    "Which specific metro area in Texas or remote option are you targeting?"
+  ],
+  "user_answers": [
+    "Senior Backend Software Engineer (Python / Cloud)",
+    "Austin, Texas (open to hybrid)"
+  ],
+  "deduplicated_postings_analyzed": 11,
+  "retries_used": 2
+}
