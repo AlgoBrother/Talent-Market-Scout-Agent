@@ -96,24 +96,8 @@ Talent Market Scout automates this workflow through a stateful AI agent that:
                               JSON + Markdown
 ```
 
-### 1. `.env.example`
 
-```env
-# LLM Provider (Google AI Studio Free Tier: https://aistudio.google.com/)
-GOOGLE_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-3.5-flash-lite
 
-# Jobs Data Provider (Adzuna Free Developer Tier: https://developer.adzuna.com/)
-ADZUNA_APP_ID=your_adzuna_app_id_here
-ADZUNA_APP_KEY=your_adzuna_app_key_here
-
-# Runtime & SQLite Checkpointing
-CHECKPOINT_DB_PATH=data/checkpoints.db
-LOG_LEVEL=INFO
-
-```
-
----
 
 ## Setup & Running Locally
 
