@@ -96,6 +96,69 @@ Talent Market Scout automates this workflow through a stateful AI agent that:
                               JSON + Markdown
 ```
 
+### 1. `.env.example`
+
+```env
+# LLM Provider (Google AI Studio Free Tier: https://aistudio.google.com/)
+GOOGLE_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.5-flash-lite
+
+# Jobs Data Provider (Adzuna Free Developer Tier: https://developer.adzuna.com/)
+ADZUNA_APP_ID=your_adzuna_app_id_here
+ADZUNA_APP_KEY=your_adzuna_app_key_here
+
+# Runtime & SQLite Checkpointing
+CHECKPOINT_DB_PATH=data/checkpoints.db
+LOG_LEVEL=INFO
+
+```
+
+---
+
+## Setup & Running Locally
+
+### Prerequisites
+- **Python 3.12+**
+- **[`uv`](https://docs.astral.sh/uv/)** package manager
+- Free API keys from [Google AI Studio](https://aistudio.google.com/) (`GOOGLE_API_KEY`) and the [Adzuna Developer Portal](https://developer.adzuna.com/) (`ADZUNA_APP_ID`, `ADZUNA_APP_KEY`)
+
+### 1. Install Dependencies & Configure Environment
+```bash
+git clone https://github.com/AlgoBrother/Talent-Market-Scout-Agent.git
+cd Talent-Market-Scout-Agent
+
+uv sync
+cp .env.example .env
+# Edit .env and add your GOOGLE_API_KEY, ADZUNA_APP_ID, and ADZUNA_APP_KEY
+
+```
+
+### 2. Start the Web UI & API Server
+
+```bash
+uv run uvicorn src.api.app:app --reload --port 8000
+
+```
+
+Open **`http://127.0.0.1:8000`** in your browser to submit hiring requests, answer human-in-the-loop clarifying questions, and download generated `.md` or `.json` market briefs.
+
+### 3. Run Tests & Regenerate Sample Runs
+
+```bash
+# Run the full offline unit & edge-case test suite
+uv run pytest -v
+
+# Regenerate the two sample briefs in samples/
+uv run python -m scripts.generate_samples
+
+```
+
+
+
+
+
+
+
 ## Agent Workflow
 
 | Node | Responsibility |
@@ -205,6 +268,5 @@ A human-readable market intelligence brief suitable for recruiters, hiring manag
 - Distributed checkpoint persistence.
 - Automated evaluation of report accuracy and evidence grounding.
 
----
 
-**Talent Market Scout Agent — turning hiring requirements into structured, evidence-backed market intelligence.**
+
